@@ -65,3 +65,14 @@
 - Known issues: generated answer quality depends on retrieved context and selected LLM backend; mock output is deterministic for offline demos
 - Next steps: implement evaluation heuristics for latency, WER, relevance, faithfulness, and hallucination risk
 - Resume-safe claims: implemented RAG orchestration that retrieves context and generates interview coaching sections through an LLM interface
+
+## Phase 6: Evaluation Module
+
+- Completed phase: Phase 6
+- Files created: none
+- Files modified: `src/evaluation.py`, `tests/test_evaluation.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 21 passed
+- Known issues: relevance, faithfulness, and hallucination risk are simple lexical heuristics, not validated model-evaluation metrics
+- Next steps: build Streamlit UI for uploads, manual transcript/audio path, coaching generation, evaluation display, and report writing
+- Resume-safe claims: implemented transparent heuristic evaluation for latency, optional WER, answer relevance, context faithfulness, and hallucination-risk flags
