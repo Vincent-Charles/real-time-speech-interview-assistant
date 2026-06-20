@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.document_loader import chunks_from_documents, clean_text, load_document
+from src.document_loader import chunks_from_documents, clean_text, load_document, load_document_from_bytes
 
 
 def test_clean_text_normalizes_whitespace():
@@ -13,6 +13,12 @@ def test_load_txt_document(tmp_path: Path):
     document = load_document(file_path)
     assert document.text == "Python RAG"
     assert document.section_type == "cv"
+
+
+def test_load_document_from_bytes_txt():
+    document = load_document_from_bytes("notes.txt", b"Project\nnotes", section_type="project_notes")
+    assert document.text == "Project notes"
+    assert document.source_file == "notes.txt"
 
 
 def test_chunks_from_documents_preserves_source():

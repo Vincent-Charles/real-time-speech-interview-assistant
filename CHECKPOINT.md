@@ -76,3 +76,14 @@
 - Known issues: relevance, faithfulness, and hallucination risk are simple lexical heuristics, not validated model-evaluation metrics
 - Next steps: build Streamlit UI for uploads, manual transcript/audio path, coaching generation, evaluation display, and report writing
 - Resume-safe claims: implemented transparent heuristic evaluation for latency, optional WER, answer relevance, context faithfulness, and hallucination-risk flags
+
+## Phase 7: Streamlit UI
+
+- Completed phase: Phase 7
+- Files created: none
+- Files modified: `app.py`, `src/document_loader.py`, `src/report_writer.py`, `tests/test_document_loader.py`, `tests/test_report_writer.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 23 passed
+- Known issues: Streamlit UI depends on installed requirements; optional audio transcription still requires Whisper/faster-whisper availability
+- Next steps: complete report writer, README, final tests, and GitHub readiness polish
+- Resume-safe claims: implemented local Streamlit demo for document upload/sample loading, transcript input, RAG retrieval, coaching generation, evaluation display, and report writing

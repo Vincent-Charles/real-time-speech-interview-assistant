@@ -1,6 +1,7 @@
 """Document loading utilities."""
 
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
 from src.chunking import TextChunk, chunk_document
@@ -67,6 +68,33 @@ def load_document(path: str | Path, section_type: str | None = None) -> LoadedDo
         text=clean_text(raw_text),
         source_file=path_obj.name,
         section_type=section_type or infer_section_type(path_obj),
+    )
+
+
+def load_document_from_bytes(filename: str, content: bytes, section_type: str | None = None) -> LoadedDocument:
+    suffix = Path(filename).suffix.lower()
+    if suffix == ".txt":
+        raw_text = content.decode("utf-8", errors="replace")
+    elif suffix == ".pdf":
+        try:
+            from pypdf import PdfReader
+        except ImportError as exc:
+            raise RuntimeError("PDF support requires pypdf. Install requirements.txt.") from exc
+        reader = PdfReader(BytesIO(content))
+        raw_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    elif suffix == ".docx":
+        try:
+            from docx import Document
+        except ImportError as exc:
+            raise RuntimeError("DOCX support requires python-docx. Install requirements.txt.") from exc
+        doc = Document(BytesIO(content))
+        raw_text = "\n".join(paragraph.text for paragraph in doc.paragraphs)
+    else:
+        raise ValueError(f"Unsupported document type: {suffix}")
+    return LoadedDocument(
+        text=clean_text(raw_text),
+        source_file=filename,
+        section_type=section_type or infer_section_type(filename),
     )
 
 
