@@ -21,3 +21,14 @@
 - Known issues: PDF and DOCX loading depend on optional libraries from `requirements.txt`; TXT loading is mandatory and implemented
 - Next steps: implement embeddings, vector store, and retrieval fallback
 - Resume-safe claims: implemented TXT document ingestion, text cleaning, chunking, and source metadata for CV/JD/project notes
+
+## Phase 2: Embeddings and Retrieval
+
+- Completed phase: Phase 2
+- Files created: `tests/test_embeddings.py`
+- Files modified: `src/embeddings.py`, `src/vector_store.py`, `src/retriever.py`, `tests/test_retriever.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 12 passed
+- Known issues: `sentence-transformers` is optional and may attempt model download if enabled; deterministic local hashing embeddings and keyword fallback work offline
+- Next steps: implement transcription wrapper with safe fallback behavior
+- Resume-safe claims: implemented local deterministic vector retrieval and keyword fallback for RAG context retrieval
