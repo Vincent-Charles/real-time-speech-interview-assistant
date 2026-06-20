@@ -32,3 +32,14 @@
 - Known issues: `sentence-transformers` is optional and may attempt model download if enabled; deterministic local hashing embeddings and keyword fallback work offline
 - Next steps: implement transcription wrapper with safe fallback behavior
 - Resume-safe claims: implemented local deterministic vector retrieval and keyword fallback for RAG context retrieval
+
+## Phase 3: Transcription Wrapper
+
+- Completed phase: Phase 3
+- Files created: `tests/test_transcription.py`
+- Files modified: `src/transcription.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 14 passed
+- Known issues: audio transcription requires optional Whisper or faster-whisper dependencies and model availability; manual transcript fallback is implemented and does not fake transcription
+- Next steps: implement optional OpenAI LLM client, deterministic mock fallback, and prompt templates
+- Resume-safe claims: implemented transcription wrapper with measured runtime when audio transcription runs and safe manual fallback otherwise
