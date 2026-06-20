@@ -43,3 +43,14 @@
 - Known issues: audio transcription requires optional Whisper or faster-whisper dependencies and model availability; manual transcript fallback is implemented and does not fake transcription
 - Next steps: implement optional OpenAI LLM client, deterministic mock fallback, and prompt templates
 - Resume-safe claims: implemented transcription wrapper with measured runtime when audio transcription runs and safe manual fallback otherwise
+
+## Phase 4: LLM Client and Prompt Templates
+
+- Completed phase: Phase 4
+- Files created: `tests/test_prompt_templates.py`
+- Files modified: `src/llm_client.py`, `src/prompt_templates.py`, `tests/test_llm_client.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 18 passed
+- Known issues: OpenAI calls require `OPENAI_API_KEY` and the optional `openai` package; deterministic mock fallback is used when unavailable
+- Next steps: implement coaching engine orchestration
+- Resume-safe claims: implemented optional OpenAI LLM integration with deterministic local fallback and grounded prompt templates
