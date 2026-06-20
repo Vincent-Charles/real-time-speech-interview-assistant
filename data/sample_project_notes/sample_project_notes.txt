@@ -1,0 +1,4 @@
+Project Notes
+
+Built a local RAG prototype that ingested documents, split text into chunks, retrieved context with a fallback keyword retriever, and generated deterministic responses for demos without paid APIs.
+

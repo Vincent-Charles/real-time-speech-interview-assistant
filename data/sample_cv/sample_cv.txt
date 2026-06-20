@@ -1,0 +1,4 @@
+Alex Morgan
+
+Applied AI Engineer with experience building Python data applications, retrieval workflows, and speech-to-text prototypes. Projects include customer support summarization, document search, and interview preparation tools.
+

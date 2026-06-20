@@ -1,0 +1,4 @@
+Role: Applied AI Engineer
+
+The role requires Python, LLM prompting, retrieval augmented generation, evaluation design, Streamlit demos, and clear communication with product teams.
+

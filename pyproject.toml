@@ -1,0 +1,10 @@
+[project]
+name = "real-time-speech-interview-assistant"
+version = "0.1.0"
+description = "Speech AI and LLM interview coaching assistant with RAG and deterministic fallbacks."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
