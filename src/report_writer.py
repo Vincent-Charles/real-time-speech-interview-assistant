@@ -1,6 +1,7 @@
 """Markdown report writer."""
 
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 
 
@@ -55,8 +56,8 @@ def write_report(
 {getattr(coaching_output, "follow_up_questions", "")}
 
 ## Evaluation Output
-```text
-{evaluation}
+```json
+{json.dumps(evaluation, indent=2)}
 ```
 
 ## Limitations

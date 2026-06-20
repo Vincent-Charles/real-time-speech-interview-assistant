@@ -87,3 +87,14 @@
 - Known issues: Streamlit UI depends on installed requirements; optional audio transcription still requires Whisper/faster-whisper availability
 - Next steps: complete report writer, README, final tests, and GitHub readiness polish
 - Resume-safe claims: implemented local Streamlit demo for document upload/sample loading, transcript input, RAG retrieval, coaching generation, evaluation display, and report writing
+
+## Phase 8: Reports, Tests and GitHub Readiness
+
+- Completed phase: Phase 8
+- Files created: none
+- Files modified: `README.md`, `PROJECT_INSTRUCTIONS.md`, `reports/speech_demo_report.md`, `src/report_writer.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 23 passed
+- Known issues: screenshots are not captured yet; optional model-backed transcription and OpenAI generation require local setup/API key
+- Next steps: optionally add CI, screenshots, persistent vector indexes, and a reference-transcript UI path for WER
+- Resume-safe claims: completed a standalone open-source-ready local Speech AI interview assistant with offline fallbacks, tests, documentation, and phase commits
