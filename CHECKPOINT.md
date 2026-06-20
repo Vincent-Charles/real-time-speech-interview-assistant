@@ -54,3 +54,14 @@
 - Known issues: OpenAI calls require `OPENAI_API_KEY` and the optional `openai` package; deterministic mock fallback is used when unavailable
 - Next steps: implement coaching engine orchestration
 - Resume-safe claims: implemented optional OpenAI LLM integration with deterministic local fallback and grounded prompt templates
+
+## Phase 5: Coaching Engine
+
+- Completed phase: Phase 5
+- Files created: `tests/test_coaching_engine.py`
+- Files modified: `src/coaching_engine.py`, `CHECKPOINT.md`
+- Commands run: `python -m pytest`
+- Tests passed: 19 passed
+- Known issues: generated answer quality depends on retrieved context and selected LLM backend; mock output is deterministic for offline demos
+- Next steps: implement evaluation heuristics for latency, WER, relevance, faithfulness, and hallucination risk
+- Resume-safe claims: implemented RAG orchestration that retrieves context and generates interview coaching sections through an LLM interface
